@@ -37,4 +37,9 @@ class Cliente extends Model
             'idCliente'
         )->whereDate('fechaFin', '>=', today());
     }
+
+    public function tieneMembresiaVigente(): bool
+    {
+        return $this->membresias()->vigente()->exists();
+    }
 }
