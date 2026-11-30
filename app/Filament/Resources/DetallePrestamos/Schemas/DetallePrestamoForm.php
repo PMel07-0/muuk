@@ -6,6 +6,7 @@ use Filament\Schemas\Schema;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\DatePicker;
+use Illuminate\Database\Eloquent\Builder;
 
 class DetallePrestamoForm
 {
@@ -22,7 +23,13 @@ class DetallePrestamoForm
 
                 Select::make('prestamo_idPrestamo')
                     ->label('Cliente')
-                    ->relationship('prestamo.cliente', 'nombre')
+                    ->relationship(
+                        name: 'prestamo.cliente',
+                        titleAttribute: 'nombre',
+                        modifyQueryUsing: fn (Builder $query, string $operation) => $operation === 'create'
+                            ? $query->whereHas('membresias', fn ($q) => $q->vigente())
+                            : $query,
+                    )
                     ->searchable()
                     ->preload()
                     ->required(),

@@ -62,4 +62,17 @@ class Membresia extends Model
             ? 'Vigente'
             : 'Vencida';
     }
+
+        public function estaVigente(): bool
+    {
+        return $this->vigencia_calculada === 'Vigente';
+    }
+
+    public function scopeVigente($query)
+    {
+        return $query->where(function ($q) {
+            $q->whereNull('fechaFin')
+            ->orWhereDate('fechaFin', '>=', today());
+        });
+    }
 }

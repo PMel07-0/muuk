@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Validation\ValidationException;
 
 class DetallePrestamo extends Model
 {
@@ -35,5 +36,17 @@ class DetallePrestamo extends Model
             'material_idMaterial',
             'idMaterial'
         );
+    }
+    protected static function booted(): void
+    {
+        static::creating(function (DetallePrestamo $detalle) {
+            $cliente = Prestamo::find($detalle->prestamo_idPrestamo)?->cliente;
+
+            if (! $cliente?->tieneMembresiaVigente()) {
+                throw ValidationException::withMessages([
+                    'prestamo_idPrestamo' => 'La membresía de este cliente está vencida. No puede solicitar préstamos.',
+                ]);
+            }
+        });
     }
 }
