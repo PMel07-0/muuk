@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             MaterialDeportivoSeeder::class,
             PrestamoSeeder::class,
             DetallePrestamoSeeder::class,
+            UserSeeder::class,
         ]);
 
         User::firstOrCreate(
