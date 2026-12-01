@@ -21,19 +21,18 @@ class PrestamoSeeder extends Seeder
             'estado' => 'Completado',
         ]);
 
-        // Préstamo 3 - Carlos
+
         Prestamo::firstOrCreate([
             'cliente_idCliente' => 3,
             'fechaPrestamo' => '2026-10-12',
             'estado' => 'Activo',
         ]);
 
-        // Préstamo 4 - Sofía
         Prestamo::firstOrCreate([
-            'cliente_idCliente' => 4,
+            'cliente_idCliente' => 5,
             'fechaPrestamo' => '2026-10-15',
             'estado' => 'Completado',
-]);
+        ]);
 
     }
 }

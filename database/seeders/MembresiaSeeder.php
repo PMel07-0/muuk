@@ -11,22 +11,22 @@ class MembresiaSeeder extends Seeder
 {
     public function run(): void
     {
-        // Mir - Mensual
+        // 1. Mir - Mensual (Vigente: 20-Nov a 20-Dic 2026)
         $tipo = TipoMembresia::find(1); 
-        $fechaInicio = Carbon::parse('2026-10-01');
+        $fechaInicio = Carbon::parse('2026-11-20');
 
         Membresia::firstOrCreate([
             'cliente_idCliente' => 1,
             'tipoMembresia_idTipoMembresia' => $tipo->idTipoMembresia,
             'fechaInicio' => $fechaInicio,
-            'fechaFin' => $fechaInicio->copy()->addDays($tipo->duracion_dias), // ← cálculo
+            'fechaFin' => $fechaInicio->copy()->addDays($tipo->duracion_dias),
             'pago' => $tipo->costo,
             'vigencia' => 'Vigente',
         ]);
 
-        // Naye - Trimestral
+        // 2. Naye - Trimestral (Vigente: 15-Sep a 14-Dic 2026 aprox.)
         $tipo = TipoMembresia::find(2); 
-        $fechaInicio = Carbon::parse('2026-08-15');
+        $fechaInicio = Carbon::parse('2026-09-15');
 
         Membresia::firstOrCreate([
             'cliente_idCliente' => 2,
@@ -37,33 +37,33 @@ class MembresiaSeeder extends Seeder
             'vigencia' => 'Vigente',
         ]);
 
-        //Max - Semestral
+        // 3. Max - Semestral (Vigente: 15-Jul 2026 a Ene 2027)
         $tipo = TipoMembresia::find(3);
-        $fechaInicio = Carbon::parse('2026-02-15');
+        $fechaInicio = Carbon::parse('2026-07-15');
 
         Membresia::firstOrCreate([
             'cliente_idCliente' => 3,
-            'tipomembresia_idTipoMembresia' => $tipo->idTipoMembresia,
+            'tipoMembresia_idTipoMembresia' => $tipo->idTipoMembresia,
             'fechaInicio' => $fechaInicio,
             'fechaFin' => $fechaInicio->copy()->addDays($tipo->duracion_dias),
             'pago' => $tipo->costo,
             'vigencia' => 'Vigente',
         ]);
 
-        // Pao - Anual
+        // 4. Pao - Anual (VENCIDA: 01-Mar 2025 a Mar 2026)
         $tipo = TipoMembresia::find(4);
-        $fechaInicio = Carbon::parse('2026-03-01');
+        $fechaInicio = Carbon::parse('2025-03-01');
 
         Membresia::firstOrCreate([
             'cliente_idCliente' => 4,
-            'tipomembresia_idTipoMembresia' => $tipo->idTipoMembresia,
+            'tipoMembresia_idTipoMembresia' => $tipo->idTipoMembresia,
             'fechaInicio' => $fechaInicio,
             'fechaFin' => $fechaInicio->copy()->addDays($tipo->duracion_dias),
             'pago' => $tipo->costo,
-            'vigencia' => 'Vigente',
+            'vigencia' => 'Vencida',
         ]);
 
-        // Fer - Anual
+        // 5. Fer - Anual (Vigente: 10-Ene 2026 a Ene 2027)
         $tipo = TipoMembresia::find(4); 
         $fechaInicio = Carbon::parse('2026-01-10');
 
